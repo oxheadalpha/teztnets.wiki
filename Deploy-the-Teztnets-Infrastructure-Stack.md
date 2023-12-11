@@ -1,0 +1,71 @@
+Once the cluster is ready, we deploy the teztnets infrastructure:
+
+* octez nodes and bakers for various networks
+* faucet frontend & backend
+* P2P load balancers for bootstrap
+* https ingresses for octez RPC and faucets
+* status page
+
+## Public repository
+
+With the gcloud CLI configured and pointing to your project:
+
+* clone this repository
+* "point" your teztnets stack to the correct infra stack that you deployed at the previous step, by setting the [`stackRef` variable](https://github.com/oxheadalpha/teztnets/blob/main/index.ts#L28), i.e.:
+
+```
+const stackRef = new pulumi.StackReference(`tacoinfra/tf-teztnets-infra/prod`);
+```
+
+### Repo secrets
+
+Deployment of teztnets requires a few secrets:
+* teztnet's embedded bakers private key
+* recaptcha keys for faucet
+
+We are storing these secrets as [Pulumi encrypted configuration values](https://www.pulumi.com/blog/managing-secrets-with-pulumi/).
+
+These secrets are local to the stack. When creating a new stack, they need to be repopulated. For example:
+
+`pulumi config set --secret private-teztnets-baking-key edsk...`
+
+> **Be wary of double baking**: if you are creating a duplicate of the infrastructure while the old cluster is still up, your old nodes and new nodes will peer with each other and double bake! While this is not a big deal on testnets, it is advisable to shut down the old infrastructure before turning on the new one.
+> You may also deploy alternative baking keys, but this requires a search-and-replace in the repo for the associated public key hash, otherwise you may have issues activating the chains.
+
+You also need to set the `gcp:project` and `gcp:region` non-secret config variables. For example:
+
+```
+pulumi config set gcp:project tf-teztnets
+pulumi config set gcp:reion us-central1
+```
+
+### Deploy
+
+* perform `pulumi up`
+* when asked to create a stack, create an organization stack (for example, `tacoinfra/teztnets/prod`), so different team members can collaborate on it.
+
+After a few minutes, the following happens:
+
+* pods are being created on the cluster
+* a few more things happen outside of Kubernetes:
+  * a DNS zone is created on GCP
+  * static IPs are booked for DAL
+* ingresses (visible on k9s with `:ingresses`) are not configured until the DNS resolves
+
+## Set up DNS
+
+Go to your registrar website and point the nameservers to the Google Cloud list, as visible in the Zones page.
+
+After a few hours, the p2p, rpc endpoints will start being reachable.
+
+cert-manager uses DNS TXT records to verify domain ownership. Therefore, when DNS is configured properly, the certificates for RPC endpoints will get generated after some time.
+
+## Continuous Integration
+
+The Teztnets public repository is configured with Pulumi Github Actions. This means, to deploy infrastructure, it is sufficient to push to the master branch: a github action will spin up and deploy the infrastructure changes for you.
+
+### GCP credentials
+
+While the infrastructure repo was deployed directly by operator accounts with full access to the Gcloud project, the Teztnets stack is deployed with a service account with limited scope. 
+
+This requires the manual creation of a json key.
