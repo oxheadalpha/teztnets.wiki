@@ -1,6 +1,6 @@
 Welcome to the teztnets wiki!
 
-* [Teztnets Deployment Guide](Teztnets Deployment Guide)
+* [Teztnets Deployment Guide](deployment/)
 
 TODO:
 
