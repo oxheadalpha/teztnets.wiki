@@ -49,3 +49,17 @@ Pulumi will display a preview of the infrastructure it's planning to deploy. Rev
 > This does not always work. Specifically, you may need to run `pulumi up` twice for everything to converge.
 
 > The infrastructure repo is meant to be deployed by humans and has no CI attached to it. This is for safety reasons.
+
+## Get Local Cluster Credentials
+
+To interact with kubernetes locally, once the cluster is created, do the following:
+
+```
+gcloud container clusters list
+gcloud container cluster get-credentials <cluster name>
+```
+
+Then you can run `k9s` and see the pods listed. There should be:
+
+* cert-manager pods and external-dns pod in the `default` namespace
+* nginx pod in the `nginx` namespace
