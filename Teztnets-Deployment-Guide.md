@@ -24,4 +24,6 @@ Install the following:
 # How to deploy
 
 1. [Deploy the infrastructure stack](infra-stack/)
+2. [Deploy the Teztnets Infrastructure](teztnets-stack/)
+3. [Deploy the Teztnets Website](teztnets-site/)
 
