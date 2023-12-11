@@ -43,7 +43,9 @@ npm install
 pulumi up
 ```
 
-Pulumi will display a preview of the infrastructure it's planning to deploy. Review and select "Yes".
+Pulumi will ask if you want to create a stack. Create an organization stack such as `tacoinfra/teztnets-infra/prod`. This requires a [team plan](https://www.pulumi.com/pricing/b/) and allow for several team members to work on the same infrastructure.
+
+Pulumi then displays a preview of the infrastructure it's planning to deploy. Review and select "Yes".
 
 > There is a challenge related to deploying a cluster with IaC, then some things inside the cluster: there are two providers, the GCP provider and the k8s provider. This means, pulumi will deploy the cluster with the GCP API, then retrieve k8s control plane credentials, and deploy the charts with the newly configured k8s provider.
 > This does not always work. Specifically, you may need to run `pulumi up` twice for everything to converge.
