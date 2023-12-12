@@ -2,10 +2,9 @@ Welcome to the teztnets wiki!
 
 * [Teztnets Deployment Guide](Teztnets-Deployment-Guide/)
 
-TODO:
+# Runbooks
 
-* Runbooks
-  * Deploy a new protocol testnet such as Oxfordnet
-  * Stitch alpha to the most recent protocol
-  * Fix Dailynet parameters on deployment failure
-  * Upgrade Ghostnet permanent testnet to new protocol
+* [Deploy a new protocol testnet](deploy-a-new-protocol-testnet/) such as Oxfordnet
+* **TODO**: Stitch alpha to the most recent protocol
+* **TODO**: Fix Dailynet parameters on deployment failure
+* **TODO**: Upgrade Ghostnet permanent testnet to new protocol
