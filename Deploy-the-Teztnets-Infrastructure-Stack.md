@@ -68,4 +68,27 @@ The Teztnets public repository is configured with Pulumi Github Actions. This me
 
 While the infrastructure repo was deployed directly by operator accounts with full access to the Gcloud project, the Teztnets stack is deployed with a service account with limited scope. 
 
-This requires the manual creation of a json key.
+This requires the manual creation of a json key:
+* In the Google Cloud Console, navigate to the "IAM & Admin" section.
+* Select "Service Accounts" from the sidebar.
+* Click on the service account `teztnets-ci-service-account`
+* Go to the "Keys" tab.
+* Click “Add Key” and choose “Create new key”.
+* Select “JSON” as the key type.
+* Click “Create”.
+* Download the key
+
+Then add this key to the Github Secrets for the teztnets repo as `GCP_CREDENTIALS`.
+
+Optionally, add this key to pulumi secrets: `pulumi config set --secret gcp:credentials <key>`. Then, when running the CI manually, you will also use the service account.
+
+### Pulumi Access Key
+
+In app.pulumi.com, navigate to "Personal Access Tokens". Create a token, then add it to Github Secrets as `PULUMI_ACCESS_TOKEN`.
+
+> Even with a Team plan, it is not possible to create a "pulumi service account" - this requires the Enterprise plan. Every token is associated with the user, and shall a given user leave the org, a new token needs to be created.
+
+Any other secret is directly managed by pulumi, and committed encrypted into the repo.
+### Try an action
+
+Actions are defined in `.github/workflows`. A pull request from the same repo will trigger `pulumi preview`, a push to main will trigger a `pulumi up`.
