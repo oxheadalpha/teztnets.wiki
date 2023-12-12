@@ -92,3 +92,9 @@ Any other secret is directly managed by pulumi, and committed encrypted into the
 ### Try an action
 
 Actions are defined in `.github/workflows`. A pull request from the same repo will trigger `pulumi preview`, a push to main will trigger a `pulumi up`.
+
+### Cron Github Actions
+
+Dailynet/Weeklynet is deployed with a Cron action directly from github actions.
+
+The pulumi code is aware of the date and time. Weeklynet/dailynet k8s namespaces contain the date in their name e.g. `weeklynet-2023-12-06`. As a consequence, whenever the date changes, the new namespace is being created, and the old namespace is being deleted. This ensures absence of conflicts between old and new. This also ensures that the old infra is only deleted after the new one has completed succesfully. Otherwise, the other infra is still available pending human intervention, and slack will alert.
