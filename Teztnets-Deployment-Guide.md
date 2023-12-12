@@ -14,5 +14,5 @@ Install the following:
 
 1. [Deploy the Base Infrastructure Stack](Deploy-the-Base-Infrastructure-Stack/)
 2. [Deploy the Teztnets Infrastructure Stack](deploy-the-teztnets-infrastructure-stack/)
-3. [Deploy the Teztnets Website](teztnets-site/)
+3. [Deploy the Teztnets Website](Deploy-the-Teztnets.xyz-website/)
 
