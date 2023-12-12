@@ -10,16 +10,17 @@ This guide covers how to deploy the Teztnets platform on a fresh Google Cloud Pr
   * in-cluster cert-manager + letsencrypt rather than Google-provisioned certificates
   * in-cluster monitoring with prometheus operator
   * this allows for an easy move to another cloud provider when requested.
-
+* **chart-centric**: most of the infra is siloed in helm charts and defined in yaml files. These yaml files are committed in the repo
+  * the most important charts are custom built in [tezos-k8s](https://tezos-k8s.xyz)
 
 # Prerequisites
 
 Install the following:
 
-* Gcloud CLI
-* kubectl
-* k9s (tool to visualize the cluster)
-* pulumi
+* **Gcloud CLI**: [Download Gcloud CLI](https://cloud.google.com/sdk/docs/install)
+* **kubectl**: [Download kubectl](https://kubernetes.io/docs/tasks/tools/)
+* **k9s**: [Download k9s](https://github.com/derailed/k9s/releases)
+* **Pulumi CLI**: [Download Pulumi CLI](https://www.pulumi.com/docs/get-started/install/)
 
 # How to deploy
 
