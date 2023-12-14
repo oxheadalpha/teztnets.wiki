@@ -12,7 +12,7 @@ Install the following:
 
 # How to deploy
 
-1. [Deploy the Base Infrastructure Stack](Deploy-the-Base-Infrastructure-Stack/)
+1. [Deploy the Base Infrastructure Stack](Deploy-the-Base-Infrastructure-Stack)
 2. [Deploy the Teztnets Infrastructure Stack](deploy-the-teztnets-infrastructure-stack/)
 3. [Deploy the Teztnets Website](Deploy-the-Teztnets.xyz-website/)
 
